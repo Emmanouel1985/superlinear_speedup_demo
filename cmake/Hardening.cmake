@@ -1,7 +1,7 @@
 include(CheckCXXCompilerFlag)
 
 macro(
-  superlinear_speedum_demo_enable_hardening
+  superlinear_speedup_demo_enable_hardening
   target
   global
   ubsan_minimal_runtime)

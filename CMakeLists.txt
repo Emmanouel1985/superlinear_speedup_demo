@@ -16,23 +16,23 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 # Set the project name and language
 project(
-  superlinear_speedum_demo
+  superlinear_speedup_demo
   VERSION 0.0.1
   DESCRIPTION ""
-  HOMEPAGE_URL "https://github.com/Emmanouel1985/superlinear_speedum_demo"
+  HOMEPAGE_URL "https://github.com/Emmanouel1985/superlinear_speedup_demo"
   LANGUAGES CXX C)
 
 include(cmake/PreventInSourceBuilds.cmake)
 include(ProjectOptions.cmake)
 
 
-superlinear_speedum_demo_setup_options()
+superlinear_speedup_demo_setup_options()
 
-superlinear_speedum_demo_global_options()
+superlinear_speedup_demo_global_options()
 include(Dependencies.cmake)
-superlinear_speedum_demo_setup_dependencies()
+superlinear_speedup_demo_setup_dependencies()
 
-superlinear_speedum_demo_local_options()
+superlinear_speedup_demo_local_options()
 
 # don't know if this should be set globally from here or not...
 set(CMAKE_CXX_VISIBILITY_PRESET hidden)
@@ -46,13 +46,13 @@ string(
             8
             GIT_SHORT_SHA)
 
-target_compile_features(superlinear_speedum_demo_options INTERFACE cxx_std_${CMAKE_CXX_STANDARD})
+target_compile_features(superlinear_speedup_demo_options INTERFACE cxx_std_${CMAKE_CXX_STANDARD})
 
-add_library(superlinear_speedum_demo::superlinear_speedum_demo_options ALIAS superlinear_speedum_demo_options)
-add_library(superlinear_speedum_demo::superlinear_speedum_demo_warnings ALIAS superlinear_speedum_demo_warnings)
+add_library(superlinear_speedup_demo::superlinear_speedup_demo_options ALIAS superlinear_speedup_demo_options)
+add_library(superlinear_speedup_demo::superlinear_speedup_demo_warnings ALIAS superlinear_speedup_demo_warnings)
 
-#add_library(superlinear_speedum_demo::superlinear_speedum_demo_options INTERFACE IMPORTED)
-#add_library(superlinear_speedum_demo::superlinear_speedum_demo_warnings INTERFACE IMPORTED)
+#add_library(superlinear_speedup_demo::superlinear_speedup_demo_options INTERFACE IMPORTED)
+#add_library(superlinear_speedup_demo::superlinear_speedup_demo_warnings INTERFACE IMPORTED)
 
 # configure files based on CMake configuration options
 add_subdirectory(configured_files)
@@ -74,9 +74,9 @@ if(BUILD_TESTING)
 endif()
 
 
-if(superlinear_speedum_demo_BUILD_FUZZ_TESTS)
+if(superlinear_speedup_demo_BUILD_FUZZ_TESTS)
   message(AUTHOR_WARNING "Building Fuzz Tests, using fuzzing sanitizer https://www.llvm.org/docs/LibFuzzer.html")
-  if (NOT superlinear_speedum_demo_ENABLE_SANITIZER_ADDRESS AND NOT superlinear_speedum_demo_ENABLE_SANITIZER_THREAD)
+  if (NOT superlinear_speedup_demo_ENABLE_SANITIZER_ADDRESS AND NOT superlinear_speedup_demo_ENABLE_SANITIZER_THREAD)
     message(WARNING "You need asan or tsan enabled for meaningful fuzz testing")
   endif()
   add_subdirectory(fuzz_test)
@@ -90,32 +90,3 @@ if(MSVC)
   message("all_targets=${all_targets}")
   set_target_properties(${all_targets} PROPERTIES VS_DEBUGGER_ENVIRONMENT "PATH=$(VC_ExecutablePath_x64);%PATH%")
 endif()
-
-# set the startup project for the "play" button in MSVC
-set_property(DIRECTORY PROPERTY VS_STARTUP_PROJECT intro)
-
-if(CMAKE_SKIP_INSTALL_RULES)
-  return()
-endif()
-
-include(cmake/PackageProject.cmake)
-
-# Add other targets that you want installed here, by default we just package the one executable
-# we know we want to ship
-superlinear_speedum_demo_package_project(
-  TARGETS
-  intro
-  superlinear_speedum_demo_options
-  superlinear_speedum_demo_warnings
-  # FIXME: this does not work! CK
-  # PRIVATE_DEPENDENCIES_CONFIGURED project_options project_warnings
-)
-
-# Experience shows that explicit package naming can help make it easier to sort
-# out potential ABI related issues before they start, while helping you
-# track a build to a specific GIT SHA
-set(CPACK_PACKAGE_FILE_NAME
-    "${CMAKE_PROJECT_NAME}-${CMAKE_PROJECT_VERSION}-${GIT_SHORT_SHA}-${CMAKE_SYSTEM_NAME}-${CMAKE_BUILD_TYPE}-${CMAKE_CXX_COMPILER_ID}-${CMAKE_CXX_COMPILER_VERSION}"
-)
-
-include(CPack)

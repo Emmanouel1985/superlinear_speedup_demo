@@ -1,5 +1,5 @@
 function(
-  superlinear_speedum_demo_enable_sanitizers
+  superlinear_speedup_demo_enable_sanitizers
   project_name
   ENABLE_SANITIZER_ADDRESS
   ENABLE_SANITIZER_LEAK

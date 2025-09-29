@@ -1,4 +1,4 @@
-#include <superlinear_speedum_demo/sample_library.hpp>
+#include <superlinear_speedup_demo/sample_library.hpp>
 
 int factorial(int input) noexcept
 {

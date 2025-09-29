@@ -1,4 +1,4 @@
-macro(superlinear_speedum_demo_configure_linker project_name)
+macro(superlinear_speedup_demo_configure_linker project_name)
   include(CheckCXXCompilerFlag)
 
   set(USER_LINKER_OPTION
@@ -18,7 +18,7 @@ macro(superlinear_speedum_demo_configure_linker project_name)
         "Using custom linker: '${USER_LINKER_OPTION}', explicitly supported entries are ${USER_LINKER_OPTION_VALUES}")
   endif()
 
-  if(NOT superlinear_speedum_demo_ENABLE_USER_LINKER)
+  if(NOT superlinear_speedup_demo_ENABLE_USER_LINKER)
     return()
   endif()
 

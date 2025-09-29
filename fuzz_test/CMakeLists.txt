@@ -6,8 +6,8 @@ find_package(fmt)
 add_executable(fuzz_tester fuzz_tester.cpp)
 target_link_libraries(
   fuzz_tester
-  PRIVATE superlinear_speedum_demo_options
-          superlinear_speedum_demo_warnings
+  PRIVATE superlinear_speedup_demo_options
+          superlinear_speedup_demo_warnings
           fmt::fmt
           -coverage
           -fsanitize=fuzzer)

@@ -1,5 +1,5 @@
 # Enable cache if available
-function(superlinear_speedum_demo_enable_cache)
+function(superlinear_speedup_demo_enable_cache)
   set(CACHE_OPTION
       "ccache"
       CACHE STRING "Compiler cache to be used")

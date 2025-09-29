@@ -1,4 +1,4 @@
-function(superlinear_speedum_demo_check_libfuzzer_support var_name)
+function(superlinear_speedup_demo_check_libfuzzer_support var_name)
   set(LibFuzzerTestSource
       "
 #include <cstdint>
