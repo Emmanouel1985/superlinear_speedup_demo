@@ -8,32 +8,20 @@ function(superlinear_speedup_demo_setup_dependencies)
   # For each dependency, see if it's
   # already been provided to us by a parent project
 
-  if(NOT TARGET fmtlib::fmtlib)
-    cpmaddpackage("gh:fmtlib/fmt#11.2.0")
-  endif()
-
-  if(NOT TARGET spdlog::spdlog)
-    cpmaddpackage(
-      NAME
-      spdlog
+  if(NOT TARGET benchmark::benchmark)
+    CPMAddPackage(
+      NAME 
+      benchmark
+      GITHUB_REPOSITORY 
+      "google/benchmark"
       VERSION
-      1.15.3
-      GITHUB_REPOSITORY
-      "gabime/spdlog"
-      OPTIONS
-      "SPDLOG_FMT_EXTERNAL ON")
-  endif()
-
-  if(NOT TARGET Catch2::Catch2WithMain)
-    cpmaddpackage("gh:catchorg/Catch2@3.10.0")
-  endif()
-
-  if(NOT TARGET CLI11::CLI11)
-    cpmaddpackage("gh:CLIUtils/CLI11@2.5.0")
-  endif()
-
-  if(NOT TARGET tools::tools)
-    cpmaddpackage("gh:lefticus/tools#update_build_system")
+      1.9.4
+      OPTIONS 
+      "BENCHMARK_ENABLE_TESTING Off"
+    )
+    if(benchmark_ADDED)
+      set_target_properties(benchmark PROPERTIES CXX_STANDARD 20)
+    endif()
   endif()
 
 endfunction()

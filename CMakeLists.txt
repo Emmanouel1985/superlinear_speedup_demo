@@ -54,33 +54,12 @@ add_library(superlinear_speedup_demo::superlinear_speedup_demo_warnings ALIAS su
 #add_library(superlinear_speedup_demo::superlinear_speedup_demo_options INTERFACE IMPORTED)
 #add_library(superlinear_speedup_demo::superlinear_speedup_demo_warnings INTERFACE IMPORTED)
 
-# configure files based on CMake configuration options
-add_subdirectory(configured_files)
-
 # Adding the src:
 add_subdirectory(src)
 
 # Don't even look at tests if we're not top level
 if(NOT PROJECT_IS_TOP_LEVEL)
   return()
-endif()
-
-# Adding the tests:
-include(CTest)
-
-if(BUILD_TESTING)
-  message(AUTHOR_WARNING "Building Tests. Be sure to check out test/constexpr_tests.cpp for constexpr testing")
-  add_subdirectory(test)
-endif()
-
-
-if(superlinear_speedup_demo_BUILD_FUZZ_TESTS)
-  message(AUTHOR_WARNING "Building Fuzz Tests, using fuzzing sanitizer https://www.llvm.org/docs/LibFuzzer.html")
-  if (NOT superlinear_speedup_demo_ENABLE_SANITIZER_ADDRESS AND NOT superlinear_speedup_demo_ENABLE_SANITIZER_THREAD)
-    message(WARNING "You need asan or tsan enabled for meaningful fuzz testing")
-  endif()
-  add_subdirectory(fuzz_test)
-
 endif()
 
 # If MSVC is being used, and ASAN is enabled, we need to set the debugger environment
